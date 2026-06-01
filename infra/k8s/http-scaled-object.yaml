@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: mystifying-omkar-10de40bd6a-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-d8479b-coll-799df1abb0614c97af0a450fdb5633c7/ # e.g. /infallible-naveen-... mystifying-omkar-10de40bd6a/
+  scaleTargetRef:
+    name: mystifying-omkar-10de40bd6a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: mystifying-omkar-10de40bd6a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

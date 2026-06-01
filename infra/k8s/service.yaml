@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mystifying-omkar-10de40bd6a-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: mystifying-omkar-10de40bd6a
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
